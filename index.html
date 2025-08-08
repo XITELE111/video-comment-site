@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>江油事件</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: auto;
+      padding: 20px;
+    }
+    video {
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 1em;
+    }
+    .comment {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>公共安全视频</h1>
+
+  <!-- 本地视频播放 -->
+  <video controls>
+    <source src="video.mp4" type="video/mp4">
+    您的浏览器不支持 HTML5 视频标签。
+  </video>
+
+  <!-- 简易评论区 -->
+  <h2>评论区</h2>
+  <div id="comment-list"></div>
+
+  <textarea id="comment-input" placeholder="写下你的评论..."></textarea>
+  <button onclick="postComment()">发表评论</button>
+
+  <script>
+    const commentList = document.getElementById('comment-list');
+    const commentInput = document.getElementById('comment-input');
+
+    function loadComments() {
+      const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+      commentList.innerHTML = comments.map(c => `<div class="comment">${c}</div>`).join('');
+    }
+
+    function postComment() {
+      const text = commentInput.value.trim();
+      if (text) {
+        const comments = JSON.parse(localStorage.getItem('comments') || '[]');
+        comments.push(text);
+        localStorage.setItem('comments', JSON.stringify(comments));
+        commentInput.value = '';
+        loadComments();
+      }
+    }
+
+    loadComments();
+  </script>
+</body>
+</html>
